@@ -638,3 +638,81 @@ html:not(.fonts-ready) .category__statement {
     cursor: none;
   }
 }
+
+/*
+ * Category links — each category opens its project page (projects/*.html):
+ *   Category: the four labels · About Me: the four labels on the circle and the four playlists.
+ * The links add no box of their own (their images keep their absolute positions). The circle
+ * graphic above the About labels is decorative, so it lets clicks through to them.
+ * With the circular cursor on, the circle replaces the pointer and grows over a link.
+ */
+.about__graphic {
+  pointer-events: none;
+}
+
+/* The objects' boxes overlap labels 02 and 04 (not their artwork): on touch screens, where
+   the outline hit areas below are not used, the objects take no taps at all */
+.category__object,
+.category__float,
+.category__image {
+  pointer-events: none;
+}
+
+.category__link,
+.about__link,
+.about__playlist-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.category__link:focus-visible,
+.about__link:focus-visible,
+.about__playlist-link:focus-visible {
+  outline: none;
+}
+
+.category__link:focus-visible > img,
+.about__link:focus-visible > img,
+.about__playlist-link:focus-visible .about__cover,
+.about__playlist-link:focus-visible .about__play {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .category__cursor,
+  .about__cursor {
+    transition: scale 300ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .category.is-cursor-on a,
+  .about.is-cursor-on a {
+    cursor: none;
+  }
+
+  .category__canvas:has(.category__link:hover) .category__cursor,
+  .about__canvas:has(.about__link:hover, .about__playlist-link:hover) .about__cursor {
+    scale: 1.5;
+  }
+
+  /* Play buttons nudge forward on their playlist's hover */
+  .about__play {
+    transition: scale 300ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .about__playlist-link:hover .about__play {
+    scale: 1.12;
+  }
+}
+
+/* Leaving for a project page: a short fade (script.js) */
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition: opacity 280ms ease;
+  }
+
+  body.is-leaving {
+    opacity: 0;
+  }
+}

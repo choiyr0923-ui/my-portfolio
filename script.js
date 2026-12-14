@@ -274,3 +274,23 @@ function circleCursor(section, canvas, circle, areas) {
   if (!circle || !card) return;
   circleCursor(section, canvas, circle, { include: [canvas], exclude: [card] });
 })();
+
+// Category links: fade the page out, then open the project page. Modified clicks (new tab,
+// etc.) and reduced motion go straight through. Coming back with the back button (bfcache)
+// shows the page again.
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var links = document.querySelectorAll(".category__link, .about__link, .about__playlist-link");
+  Array.prototype.forEach.call(links, function (link) {
+    link.addEventListener("click", function (event) {
+      if (reduceMotion.matches || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      document.body.classList.add("is-leaving");
+      setTimeout(function () { window.location.href = link.href; }, 280);
+    });
+  });
+  window.addEventListener("pageshow", function () {
+    document.body.classList.remove("is-leaving");
+  });
+})();
