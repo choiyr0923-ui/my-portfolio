@@ -59,26 +59,6 @@ a {
   gap: 10px;
 }
 
-.project-bar__back span {
-  display: inline-block;
-  transition: transform 300ms var(--ease);
-}
-
-.project-bar__back:hover span {
-  transform: translateX(-4px);
-}
-
-.project-bar__title {
-  font-weight: 700;
-}
-
-.project-bar__title em {
-  font-family: "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 400;
-  margin-right: 8px;
-}
-
 /*
  * Contents board — design/포폴 타이틀,목차표지ai.ai (artboard 708.661 × 498.898 pt), shown first on
  * every category page. The lettering, record and left column are one image (toc-base.webp);
@@ -162,6 +142,12 @@ a {
   background: #f2f2f2;
 }
 
+/* Shell(a) landing: boards at 70% of the page width, so a margin shows on both sides */
+.project-boards--inset {
+  width: 70%;
+  max-width: 1792px;
+}
+
 /* Categories without boards yet */
 .project-soon {
   display: grid;
@@ -196,6 +182,111 @@ a {
   font-size: 14px;
   font-weight: 500;
   opacity: 0.5;
+}
+
+/* Beauty Branding brand intros (Rerêve, Shell(a)): same type and spacing, shorter block.
+   The padding keeps space above and below on short screens; the block grows past 60svh if the text needs it. */
+.project-soon--intro {
+  min-height: 60svh;
+}
+
+/* Sub title and grey line read as one group: 18px row gap + 24px margin (42px) cut to 40%, about 17px */
+.project-soon--intro .project-soon__note {
+  margin-top: -1px;
+}
+
+/* Brand wordmarks (vector outlines from design/포폴 타이틀,목차표지ai.ai, page 3) in place of the text title.
+   Both use one scale (CSS px per artboard pt), so their sizes relate as in the AI file. */
+.project-soon--intro {
+  --wm-unit: clamp(0.5px, 0.08vw, 1.2px);
+}
+
+.project-soon__mark {
+  display: block;
+  height: auto;
+}
+
+.project-soon__mark--rereve {
+  width: calc(281.8 * var(--wm-unit));
+}
+
+.project-soon__mark--shella {
+  width: calc(324.05 * var(--wm-unit));
+}
+
+/* Rerêve Core Values (artboard 03): videos (MP4, made from the GIFs) over the three photos, with the artboard's gradient laid back on top.
+   Boxes are the AI file's photo clips, in % of the artboard (708.661 x 498.898 pt), with its corner radius.
+   The gradient is two layers taken from the AI file, a tint (normal) and a multiply layer; it changes only
+   from top to bottom, so each is a thin strip stretched across the box and clipped with the GIF. */
+.board-core {
+  position: relative;
+  isolation: isolate;
+}
+
+.board-core__gif {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border-radius: 5.040% / 4.290%;
+  pointer-events: none;
+  --ov-top: -0.0497%;
+}
+
+.board-core__gif--1 {
+  left: 5.1569%;
+  top: 20.3488%;
+  width: 28.9835%;
+  height: 48.3682%;
+}
+
+/* In the AI file this photo sits 0.38pt left of and 0.52pt above its gradient */
+.board-core__gif--2 {
+  left: 35.5070%;
+  top: 20.2452%;
+  width: 28.9835%;
+  height: 48.3682%;
+  --ov-top: 0.1645%;
+}
+
+.board-core__gif--3 {
+  left: 65.7639%;
+  top: 20.3488%;
+  width: 28.9837%;
+  height: 48.3682%;
+}
+
+.board-core .board-core__gif img,
+.board-core .board-core__gif video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: none;
+}
+
+.board-core .board-core__gif .board-core__tint,
+.board-core .board-core__gif .board-core__multiply {
+  top: var(--ov-top);
+  height: 100.121%;
+  object-fit: fill;
+}
+
+.board-core__multiply {
+  mix-blend-mode: multiply;
+}
+
+/* Shell(a) cover: MP4 in place of the GIF, same box as the 1200x845 image
+   (the encoded video has one extra bottom row, cropped by object-fit) */
+.project-boards .board-cover__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 845;
+  object-fit: cover;
+  object-position: top;
+  background: #f2f2f2;
 }
 
 /* Previous / next category */
@@ -252,11 +343,170 @@ a {
   }
 }
 
-.visually-hidden {
+/* Narrow screens: previous / next stacked, so long category names fit */
+@media (max-width: 720px) {
+  .project-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .project-nav a + a {
+    border-left: 0;
+    border-top: 1px solid #000000;
+  }
+}
+
+/*
+ * Category drawer (beauty-branding-landing.html): a menu button next to "Portfolio" slides a
+ * grey panel in from the left with the four categories; the page behind is dimmed. Closes with
+ * the round × button, a click on the dimmed page, or Esc (menu.js).
+ */
+.project-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-bar__left .project-bar__back {
+  font-size: 18px;
+}
+
+.project-bar__menu {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.project-bar__menu span {
+  display: block;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.project-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.project-drawer[hidden] {
+  display: none;
+}
+
+.project-drawer__backdrop {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.project-drawer__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(360px, 86vw);
+  padding: 28px 24px;
+  overflow-y: auto;
+  background: #d0d0d0;
+  color: #1a1a1a;
+}
+
+.project-drawer__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.project-drawer__home {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.project-drawer__close {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.project-drawer__close::before,
+.project-drawer__close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.project-drawer__close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.project-drawer__close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.project-drawer__list {
+  list-style: none;
+}
+
+.project-drawer__list a {
+  display: block;
+  padding: 12px 0;
+  font-size: 19px;
+  font-weight: 400;
+  transition: opacity 200ms var(--ease);
+}
+
+.project-drawer__list a:hover {
+  opacity: 0.55;
+}
+
+.project-drawer__list a[aria-current="page"] {
+  font-weight: 600;
+}
+
+.project-drawer :focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+}
+
+.project-drawer .project-drawer__panel:focus {
+  outline: none;
+}
+
+/* Opening: the panel slides in, the backdrop fades (menu.js adds .is-open a frame after showing) */
+@media (prefers-reduced-motion: no-preference) {
+  .project-drawer__panel {
+    transform: translateX(-100%);
+    transition: transform 380ms var(--ease);
+  }
+
+  .project-drawer__backdrop {
+    opacity: 0;
+    transition: opacity 380ms var(--ease);
+  }
+
+  .project-drawer.is-open .project-drawer__panel {
+    transform: none;
+  }
+
+  .project-drawer.is-open .project-drawer__backdrop {
+    opacity: 1;
+  }
 }

@@ -6,18 +6,40 @@
   <title>Marketing &amp; Campaign — Choi Yuri</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="project.css">
+  <script src="menu.js" defer></script>
 </head>
 <body>
   <header class="project-bar">
-    <a class="project-bar__back" href="../index.html#about"><span aria-hidden="true">←</span> Portfolio</a>
-    <p class="project-bar__title"><em>(04)</em>Marketing &amp; Campaign</p>
+    <div class="project-bar__left">
+      <button class="project-bar__menu" type="button" aria-expanded="false" aria-controls="project-drawer" aria-label="카테고리 메뉴 열기">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <a class="project-bar__back" href="../index.html#about">Portfolio</a>
+    </div>
   </header>
+
+  <!-- Category drawer: slides in from the left (projects/menu.js) -->
+  <div class="project-drawer" id="project-drawer" hidden>
+    <div class="project-drawer__backdrop" data-drawer-close></div>
+    <nav class="project-drawer__panel" aria-label="카테고리" tabindex="-1">
+      <div class="project-drawer__head">
+        <a class="project-drawer__home" href="../index.html#about">Portfolio</a>
+        <button class="project-drawer__close" type="button" aria-label="메뉴 닫기" data-drawer-close></button>
+      </div>
+      <ul class="project-drawer__list">
+        <li><a href="beauty-branding-landing.html">Beauty Branding</a></li>
+        <li><a href="entertainment-design.html">Entertainment Design</a></li>
+        <li><a href="graphic-design.html">Graphic Design</a></li>
+        <li><a href="marketing-campaign.html" aria-current="page">Marketing &amp; Campaign</a></li>
+      </ul>
+    </nav>
+  </div>
 
   <section class="project-toc" aria-label="목차">
     <div class="project-toc__board">
       <img class="project-toc__base" src="../images/projects/toc/toc-base.webp" alt="Portfolio. — 01 Identity · Package · Visual, 02 Album · Merchandise · Art Direction, 03 Poster · Editorial · Typography, 04 Campaign · Content · Promotion" width="3200" height="2253">
       <ul class="project-toc__list">
-        <li><a class="project-toc__pill" href="beauty-branding.html" style="--y:340.669"><img src="../images/projects/toc/toc-label-beauty-branding.svg" alt="Beauty Branding"></a></li>
+        <li><a class="project-toc__pill" href="beauty-branding-landing.html" style="--y:340.669"><img src="../images/projects/toc/toc-label-beauty-branding.svg" alt="Beauty Branding"></a></li>
         <li><a class="project-toc__pill" href="entertainment-design.html" style="--y:376.239"><img src="../images/projects/toc/toc-label-entertainment-design.svg" alt="Entertainment Design"></a></li>
         <li><a class="project-toc__pill" href="graphic-design.html" style="--y:411.809"><img src="../images/projects/toc/toc-label-graphic-design.svg" alt="Graphic Design"></a></li>
         <li><a class="project-toc__pill" href="marketing-campaign.html" aria-current="page" style="--y:447.38"><img src="../images/projects/toc/toc-label-marketing-campaign.svg" alt="Marketing &amp; Campaign"></a></li>
@@ -34,7 +56,7 @@
 
   <nav class="project-nav" aria-label="다른 카테고리">
     <a href="graphic-design.html"><small>Previous</small><strong><em>(03)</em>Graphic Design</strong></a>
-    <a href="beauty-branding.html"><small>Next</small><strong><em>(01)</em>Beauty Branding</strong></a>
+    <a href="beauty-branding-landing.html"><small>Next</small><strong><em>(01)</em>Beauty Branding</strong></a>
   </nav>
 </body>
 </html>

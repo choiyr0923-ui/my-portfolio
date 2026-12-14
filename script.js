@@ -146,13 +146,12 @@
 })();
 
 // Circular cursor inversion (Category typography, About Me). Pointer moves only store the
-// position; one requestAnimationFrame loop eases the circle toward it (slight lag), writes its
-// transform and stops once it has caught up. Each page says where the circle may show:
-// inside any "include" box and outside every "exclude" box (boxes measured once and on resize).
+// position; the next animation frame puts the circle exactly under the pointer (no lag, so it
+// never trails or seems to push away from what is under the pointer). Each page says where the
+// circle may show: inside any "include" box and outside every "exclude" box (boxes measured once and on resize).
 function circleCursor(section, canvas, circle, areas) {
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var FOLLOW_MS = 60;    // easing time constant: a slight lag, never sluggish
 
   var include = [];
   var exclude = [];
@@ -161,7 +160,6 @@ function circleCursor(section, canvas, circle, areas) {
   var pointer = null;    // last pointer position in the viewport
   var current = [0, 0];  // circle centre, in canvas px
   var shown = false;
-  var lastTime = 0;
   var frame = 0;
 
   var enabled = function () {
@@ -195,28 +193,17 @@ function circleCursor(section, canvas, circle, areas) {
     section.classList.toggle("is-cursor-on", on);
   };
 
-  var tick = function (now) {
+  var tick = function () {
     frame = 0;
-    if (!pointer || !enabled()) { show(false); lastTime = 0; return; }
+    if (!pointer || !enabled()) { show(false); return; }
     var x = pointer[0] - origin[0] + scroll[0], y = pointer[1] - origin[1] + scroll[1];
     var over = include.some(function (b) { return inside(b, x, y); }) &&
                !exclude.some(function (b) { return inside(b, x, y); });
 
-    if (over && !shown) {          // appear right under the pointer, not sliding in from elsewhere
-      current[0] = x; current[1] = y; lastTime = 0;
-    }
     show(over);
-    if (!over) { lastTime = 0; return; }
-
-    var k = 1 - Math.exp(-Math.min(now - (lastTime || now - 16), 64) / FOLLOW_MS);
-    lastTime = now;
-    current[0] += (x - current[0]) * k;
-    current[1] += (y - current[1]) * k;
-    if (Math.abs(x - current[0]) < 0.1 && Math.abs(y - current[1]) < 0.1) {
-      current[0] = x; current[1] = y; lastTime = 0;
-    } else {
-      frame = requestAnimationFrame(tick);   // runs only while catching up
-    }
+    if (!over) return;
+    current[0] = x;
+    current[1] = y;
     place();
   };
 

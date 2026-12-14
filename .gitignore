@@ -3,3 +3,11 @@
 
 # macOS
 .DS_Store
+
+# Rerêve Core Values source GIFs: replaced on the site by MP4 (same folder), kept local only
+/images/projects/beauty-branding/rereve/motion/artboard-03-restore.gif
+/images/projects/beauty-branding/rereve/motion/artboard-03-rest.gif
+/images/projects/beauty-branding/rereve/motion/artboard-03-refresh.gif
+
+# Shell(a) cover source GIF: replaced on the site by MP4 (same folder), kept local only
+/images/projects/beauty-branding/motion/artboard-01.gif

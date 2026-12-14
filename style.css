@@ -644,7 +644,7 @@ html:not(.fonts-ready) .category__statement {
  *   Category: the four labels · About Me: the four labels on the circle and the four playlists.
  * The links add no box of their own (their images keep their absolute positions). The circle
  * graphic above the About labels is decorative, so it lets clicks through to them.
- * With the circular cursor on, the circle replaces the pointer and grows over a link.
+ * With the circular cursor on, the hand pointer still shows over a link (the circle does not grow).
  */
 .about__graphic {
   pointer-events: none;
@@ -681,19 +681,11 @@ html:not(.fonts-ready) .category__statement {
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .category__cursor,
-  .about__cursor {
-    transition: scale 300ms cubic-bezier(0.33, 1, 0.68, 1);
-  }
-
+  /* Over a category link the normal hand pointer shows inside the circle, so it is clear
+     exactly what a click opens */
   .category.is-cursor-on a,
   .about.is-cursor-on a {
-    cursor: none;
-  }
-
-  .category__canvas:has(.category__link:hover) .category__cursor,
-  .about__canvas:has(.about__link:hover, .about__playlist-link:hover) .about__cursor {
-    scale: 1.5;
+    cursor: pointer;
   }
 
   /* Play buttons nudge forward on their playlist's hover */
